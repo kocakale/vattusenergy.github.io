@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
 </head>
 <body>
 
@@ -26,10 +27,10 @@
       <nav class="nav-links">
         <a href="#services" data-i18n="nav_services">Advisory Services</a>
         <a href="#analytics" data-i18n="nav_platform">Dashboards &amp; Simulator</a>
-        <a href="#contact" class="btn btn-primary" style="padding: 9px 18px;" data-i18n="nav_cta">Request Scope</a>
+        <a href="#contact" class="btn btn-primary nav-cta-btn" data-i18n="nav_cta">Request Scope</a>
       </nav>
 
-      <button class="lang-toggle" id="langBtn" onclick="toggleLanguage()" aria-label="Switch Language">TR / EN</button>
+      <button type="button" class="lang-toggle" id="langBtn" aria-label="Switch Language">TR / EN</button>
     </div>
   </header>
 
@@ -66,7 +67,7 @@
           </div>
           <div class="stat-row">
             <span data-i18n="bench_3_lbl">Lender Bankability</span>
-            <strong data-i18n="bench_3_val">DFI &amp; Commercial Bank TDD</strong>
+            <strong class="text-emerald" data-i18n="bench_3_val">DFI &amp; Commercial Bank TDD</strong>
           </div>
           <div class="stat-row">
             <span data-i18n="bench_4_lbl">Hybrid Asset Architecture</span>
@@ -89,7 +90,6 @@
       </div>
 
       <div class="services-grid">
-        <!-- 1. TDD -->
         <article class="service-card">
           <div>
             <div class="service-icon">01</div>
@@ -105,7 +105,6 @@
           </div>
         </article>
 
-        <!-- 2. Financial Modelling -->
         <article class="service-card">
           <div>
             <div class="service-icon" style="color: var(--accent-emerald); background: rgba(16,185,129,0.12); border-color: rgba(16,185,129,0.25);">02</div>
@@ -121,7 +120,6 @@
           </div>
         </article>
 
-        <!-- 3. Dashboards -->
         <article class="service-card">
           <div>
             <div class="service-icon" style="color: var(--accent-sky); background: rgba(56,189,248,0.12); border-color: rgba(56,189,248,0.25);">03</div>
@@ -137,7 +135,6 @@
           </div>
         </article>
 
-        <!-- 4. Grid Compliance -->
         <article class="service-card">
           <div>
             <div class="service-icon" style="color: var(--accent-emerald); background: rgba(16,185,129,0.12); border-color: rgba(16,185,129,0.25);">04</div>
@@ -153,7 +150,6 @@
           </div>
         </article>
 
-        <!-- 5. Owner's Advisory -->
         <article class="service-card">
           <div>
             <div class="service-icon" style="color: var(--accent-sky); background: rgba(56,189,248,0.12); border-color: rgba(56,189,248,0.25);">05</div>
@@ -190,14 +186,164 @@
             <span style="display:block; font-size: 0.8rem; color: var(--text-secondary);" data-i18n="dash_bar_sub">Switch facility to inspect hybrid asset metrics</span>
           </div>
           <div class="tab-group">
-            <button class="tab-btn active" id="tab-konya" onclick="selectPlant('konya')" data-i18n="tab_konya">Konya Hybrid (60 MWp / 60 MWh)</button>
-            <button class="tab-btn" id="tab-ankara" onclick="selectPlant('ankara')" data-i18n="tab_ankara">Ankara Hybrid (40 MWp / 40 MWh)</button>
+            <button type="button" class="tab-btn active" id="tab-konya" data-i18n="tab_konya">Konya Hybrid (60 MWp / 60 MWh)</button>
+            <button type="button" class="tab-btn" id="tab-ankara" data-i18n="tab_ankara">Ankara Hybrid (40 MWp / 40 MWh)</button>
           </div>
         </div>
 
-        <!-- KPI Row -->
         <div class="kpi-grid">
           <div class="kpi-box">
             <span class="label" data-i18n="kpi_1_lbl">Daily PV + BESS Export</span>
             <strong class="value" id="kpi-gen">342.8 MWh</strong>
-            <span class="delta" id="kpi-gen-delta" data-i18n="kpi_1_delta">+4.2
+            <span class="delta" id="kpi-gen-delta" data-i18n="kpi_1_delta">+4.2% vs. P50 Target</span>
+          </div>
+          <div class="kpi-box">
+            <span class="label" data-i18n="kpi_2_lbl">Realized Capture Price (PTF)</span>
+            <strong class="value text-gold" id="kpi-ptf">$78.40 / MWh</strong>
+            <span class="delta" id="kpi-ptf-delta" data-i18n="kpi_2_delta">+$6.10 Peak Spread</span>
+          </div>
+          <div class="kpi-box">
+            <span class="label" data-i18n="kpi_3_lbl">Battery State of Health (SoH)</span>
+            <strong class="value text-sky" id="kpi-soh">98.6%</strong>
+            <span class="delta" id="kpi-soh-delta" data-i18n="kpi_3_delta">312 Equivalent Cycles</span>
+          </div>
+          <div class="kpi-box">
+            <span class="label" data-i18n="kpi_4_lbl">Net Daily Revenue</span>
+            <strong class="value text-emerald" id="kpi-rev">$26,875</strong>
+            <span class="delta" id="kpi-rev-delta" data-i18n="kpi_4_delta">99.1% Availability</span>
+          </div>
+        </div>
+
+        <div class="calc-grid">
+          <div>
+            <h3 style="margin-bottom: 16px; font-size: 1.1rem;" data-i18n="calc_title">Hybrid PV + BESS Revenue Estimator</h3>
+            <div class="slider-group">
+              <div class="slider-header">
+                <span data-i18n="calc_pv_lbl">Solar Capacity (MWp)</span>
+                <strong class="text-gold"><span id="val-pv">50</span> MWp</strong>
+              </div>
+              <input type="range" id="range-pv" min="10" max="200" step="5" value="50" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <span data-i18n="calc_bess_lbl">BESS Storage Capacity (MWh)</span>
+                <strong class="text-sky"><span id="val-bess">50</span> MWh</strong>
+              </div>
+              <input type="range" id="range-bess" min="10" max="200" step="5" value="50" />
+            </div>
+
+            <div class="slider-group" style="margin-bottom: 0;">
+              <div class="slider-header">
+                <span data-i18n="calc_tariff_lbl">Blended Capture Tariff ($/MWh)</span>
+                <strong class="text-emerald">$<span id="val-tariff">74</span> / MWh</strong>
+              </div>
+              <input type="range" id="range-tariff" min="55" max="110" step="1" value="74" />
+            </div>
+          </div>
+
+          <div class="calc-results">
+            <div>
+              <span style="font-size: 0.78rem; color: var(--text-secondary);" data-i18n="res_gen">Est. Annual Generation</span>
+              <strong style="display:block; font-size: 1.35rem; margin-top: 4px;" id="res-gen">87.5 GWh</strong>
+            </div>
+            <div>
+              <span style="font-size: 0.78rem; color: var(--text-secondary);" data-i18n="res_rev">Est. Annual Gross Revenue</span>
+              <strong class="text-emerald" style="display:block; font-size: 1.35rem; margin-top: 4px;" id="res-rev">$6.48M</strong>
+            </div>
+            <div>
+              <span style="font-size: 0.78rem; color: var(--text-secondary);" data-i18n="res_capex">Indicative Hybrid CAPEX</span>
+              <strong style="display:block; font-size: 1.35rem; margin-top: 4px;" id="res-capex">$44.5M</strong>
+            </div>
+            <div>
+              <span style="font-size: 0.78rem; color: var(--text-secondary);" data-i18n="res_payback">Unlevered Simple Payback</span>
+              <strong class="text-gold" style="display:block; font-size: 1.35rem; margin-top: 4px;" id="res-payback">6.9 yrs</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-wrapper">
+        <div>
+          <span class="eyebrow" data-i18n="contact_eyebrow">Engage Vattus Energy</span>
+          <h2 data-i18n="contact_title">Request a Scope or Technical Briefing</h2>
+          <p style="margin-top: 14px; color: var(--text-secondary);" data-i18n="contact_sub">
+            Share your pre-license capacity, target substation region, or M&amp;A timeline. Our Istanbul and Ankara advisory teams respond within one business day under mutual NDA.
+          </p>
+
+          <div class="contact-details">
+            <div class="contact-item">
+              <span data-i18n="contact_off1_lbl">Istanbul Advisory Office</span>
+              <strong>Levent, Büyükdere Cad. • Istanbul, Türkiye</strong>
+            </div>
+            <div class="contact-item">
+              <span data-i18n="contact_off2_lbl">Ankara Regulatory Desk</span>
+              <strong>Çankaya, Söğütözü • Ankara, Türkiye</strong>
+            </div>
+            <div class="contact-item">
+              <span data-i18n="contact_email_lbl">Direct Advisory Desk</span>
+              <strong class="text-gold">advisory@vattusenergy.com</strong>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="fullName" data-i18n="form_name_lbl">Full Name</label>
+              <input type="text" id="fullName" required placeholder="Ahmet Yılmaz" data-i18n-placeholder="form_name_ph" />
+            </div>
+            <div class="form-field">
+              <label for="company" data-i18n="form_comp_lbl">Company / Institution</label>
+              <input type="text" id="company" required placeholder="Anatolia Renewables A.Ş." data-i18n-placeholder="form_comp_ph" />
+            </div>
+            <div class="form-field">
+              <label for="email" data-i18n="form_email_lbl">Corporate Email</label>
+              <input type="email" id="email" required placeholder="name@company.com" />
+            </div>
+            <div class="form-field">
+              <label for="serviceSelect" data-i18n="form_srv_lbl">Advisory Scope</label>
+              <select id="serviceSelect">
+                <option value="tdd" data-i18n="opt_tdd">Technical Due Diligence (TDD)</option>
+                <option value="finance" data-i18n="opt_fin">Financial Feasibility &amp; Project Modelling</option>
+                <option value="dashboards" data-i18n="opt_dash">Production &amp; EPİAŞ Dashboards</option>
+                <option value="grid" data-i18n="opt_grid">EPDK &amp; TEİAŞ Grid Compliance</option>
+                <option value="owners" data-i18n="opt_own">Owner’s Advisory &amp; Tier-1 RFP</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field" style="margin-top: 16px;">
+            <label for="projectCapacity" data-i18n="form_cap_lbl">Project Capacity &amp; Status (MWp / MWh)</label>
+            <input type="text" id="projectCapacity" placeholder="e.g., 50 MWp PV + 50 MWh BESS — Pre-License / M&A" data-i18n-placeholder="form_cap_ph" />
+          </div>
+
+          <div class="form-field" style="margin-top: 16px;">
+            <label for="message" data-i18n="form_msg_lbl">Project Brief &amp; Timeline</label>
+            <textarea id="message" rows="4" required placeholder="Outline your target milestones, lender requirements, or data integration needs..." data-i18n-placeholder="form_msg_ph"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;" data-i18n="form_submit">
+            Submit Advisory Inquiry
+          </button>
+          <p id="formFeedback" class="form-feedback" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Vattus Energy Advisory. <span data-i18n="footer_rights">All rights reserved.</span></span>
+      <span data-i18n="footer_loc">Istanbul • Ankara • Türkiye PV + BESS Market Intelligence</span>
+    </div>
+  </footer>
+
+</body>
+</html>
