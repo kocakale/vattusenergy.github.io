@@ -1,164 +1,213 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anatolia Grid & Storage Advisory | PV + BESS Consulting Turkey</title>
-  <meta name="description" content="Independent Technical Due Diligence (TDD), Financial Modelling, YEKDEM/Market Analytics, and Real-Time SCADA/Revenue Dashboards for PV + BESS projects in Turkey." />
-  <script src="https://tailwindcss.com"></script>
+  <title>Vattus Energy | PV + BESS Engineering, Financial Modelling &amp; Market Analytics Türkiye</title>
+  <meta name="description" content="Vattus Energy provides bankable Technical Due Diligence (TDD), Financial Modelling, BESS Dispatch Optimization, and Live EPİAŞ/SCADA Dashboards for utility-scale solar + storage in Turkey." />
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-  </style>
+  <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased selection:bg-amber-500 selection:text-slate-950">
+<body>
 
   <!-- Navigation -->
-  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-      <a href="#" class="flex items-center gap-3">
-        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-amber-400 to-emerald-500 font-bold text-slate-950">
-          AG
-        </div>
-        <div>
-          <span class="block text-base font-bold tracking-tight text-white">Anatolia Grid Advisory</span>
-          <span class="block text-[11px] uppercase tracking-widest text-slate-400">PV + BESS Engineering & Finance</span>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-mark">VE</div>
+        <div class="brand-text">
+          <strong>Vattus Energy</strong>
+          <span>PV + BESS Engineering &amp; Finance</span>
         </div>
       </a>
 
-      <nav class="hidden items-center gap-8 text-sm font-medium text-slate-300 md:flex">
-        <a href="#services" class="transition hover:text-amber-400">Services</a>
-        <a href="#dashboard-preview" class="transition hover:text-amber-400">Analytics Platform</a>
-        <a href="#turkey-focus" class="transition hover:text-amber-400">Turkey Market Expertise</a>
-        <a href="#contact" class="rounded-lg bg-amber-400 px-4 py-2 font-semibold text-slate-950 transition hover:bg-amber-300">
-          Book Consultation
-        </a>
+      <nav class="nav-links">
+        <a href="#services" data-i18n="nav_services">Advisory Services</a>
+        <a href="#analytics" data-i18n="nav_platform">Dashboards &amp; Simulator</a>
+        <a href="#contact" class="btn btn-primary" style="padding: 9px 18px;" data-i18n="nav_cta">Request Scope</a>
       </nav>
+
+      <button class="lang-toggle" id="langBtn" onclick="toggleLanguage()">TR / EN</button>
     </div>
   </header>
 
   <!-- Hero Section -->
-  <section class="relative overflow-hidden border-b border-slate-800/80 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 py-20 lg:py-28">
-    <div class="mx-auto max-w-7xl px-6">
-      <div class="max-w-3xl">
-        <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-300">
-          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-          Specialized in Turkish Utility-Scale Solar + Storage (Depolamalı GES)
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill-badge">
+          <span class="pulse-dot"></span>
+          <span data-i18n="hero_badge">Depolamalı GES &amp; Standalone BESS Specialists • Istanbul &amp; Ankara</span>
         </div>
-        <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
-          Bankable Engineering & Market Intelligence for <span class="text-amber-400">PV + BESS</span> in Turkey.
+        <h1 data-i18n="hero_title">
+          Bankable Engineering &amp; Market Intelligence for <span class="text-gold">PV + BESS</span> in Türkiye.
         </h1>
-        <p class="mt-6 text-lg leading-relaxed text-slate-300">
-          From EPDK pre-license technical due diligence and bankable project finance models to live EPİAŞ market & asset revenue dashboards—we de-risk utility-scale solar and battery storage investments across Türkiye.
+        <p class="lead" data-i18n="hero_sub">
+          Vattus Energy advises IPPs, M&amp;A investors, and project finance lenders across every stage of utility-scale solar and battery storage—combining international TDD standards, dynamic YEKDEM/merchant financial models, and live SCADA + EPİAŞ revenue dashboards.
         </p>
-        <div class="mt-9 flex flex-wrap gap-4">
-          <a href="#contact" class="rounded-lg bg-amber-400 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-amber-400/10 transition hover:bg-amber-300">
-            Request Proposal / TDD Scope
-          </a>
-          <a href="#services" class="rounded-lg border border-slate-700 bg-slate-900 px-6 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-slate-500 hover:text-white">
-            Explore Advisory Services
-          </a>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary" data-i18n="hero_btn1">Schedule Technical Briefing</a>
+          <a href="#analytics" class="btn btn-outline" data-i18n="hero_btn2">Test BESS Feasibility Simulator</a>
         </div>
       </div>
 
-      <!-- Key Metrics Bar -->
-      <div class="mt-16 grid grid-cols-2 gap-6 border-t border-slate-800 pt-10 sm:grid-cols-4">
-        <div>
-          <p class="text-2xl font-bold text-white sm:text-3xl">PV + BESS</p>
-          <p class="mt-1 text-xs text-slate-400">Co-Located & Standalone Storage</p>
+      <aside class="hero-card">
+        <h3>Vattus Energy Benchmark</h3>
+        <div class="stat-list">
+          <div class="stat-row">
+            <span>Regulatory Alignment</span>
+            <strong class="text-gold">EPDK / TEİAŞ Grid Code</strong>
+          </div>
+          <div class="stat-row">
+            <span>Market Data Integration</span>
+            <strong class="text-emerald">EPİAŞ PTF / SMF / YEKDEM</strong>
+          </div>
+          <div class="stat-row">
+            <span>Lender Bankability</span>
+            <strong>DFI &amp; Commercial Bank TDD</strong>
+          </div>
+          <div class="stat-row">
+            <span>Hybrid Asset Architecture</span>
+            <strong class="text-sky">DC-Coupled &amp; AC-Coupled LFP</strong>
+          </div>
         </div>
-        <div>
-          <p class="text-2xl font-bold text-amber-400 sm:text-3xl">EPDK / TEİAŞ</p>
-          <p class="mt-1 text-xs text-slate-400">Grid & Regulatory Alignment</p>
-        </div>
-        <div>
-          <p class="text-2xl font-bold text-emerald-400 sm:text-3xl">EPİAŞ / PTF</p>
-          <p class="mt-1 text-xs text-slate-400">Day-Ahead & Ancillary Revenue Models</p>
-        </div>
-        <div>
-          <p class="text-2xl font-bold text-white sm:text-3xl">Lender-Ready</p>
-          <p class="mt-1 text-xs text-slate-400">DFI & Commercial Bank TDD Standards</p>
-        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Core &amp; Specialized Advisory</span>
+        <h2 data-i18n="sec_services_title">End-to-End Lifecycle Support for Storage-Integrated Solar</h2>
+        <p data-i18n="sec_services_sub">
+          From pre-license feasibility to operational asset management, Vattus Energy bridges electrical engineering, energy trading analytics, and project finance.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <!-- 1. TDD -->
+        <article class="service-card">
+          <div>
+            <div class="service-icon">01</div>
+            <h3>Technical Due Diligence (TDD)</h3>
+            <p>
+              Independent buy-side, sell-side, and lender TDD reports evaluating PVsyst energy yield (P50/P90), LFP battery degradation &amp; augmentation schedules, EPC/O&amp;M contracts, and substation interconnection risk.
+            </p>
+          </div>
+          <div class="service-tags">
+            <span class="tag">PVsyst &amp; Yield Audit</span>
+            <span class="tag">BESS Augmentation</span>
+            <span class="tag">Red-Flag &amp; Lender TDD</span>
+          </div>
+        </article>
+
+        <!-- 2. Financial Modelling -->
+        <article class="service-card">
+          <div>
+            <div class="service-icon" style="color: var(--accent-emerald); background: rgba(16,185,129,0.12); border-color: rgba(16,185,129,0.25);">02</div>
+            <h3>Financial Feasibility &amp; Project Modelling</h3>
+            <p>
+              Audit-ready financial models tailored to Türkiye’s hybrid revenue stack—incorporating YEKDEM floor/ceiling tariffs, merchant PTF price curves, USD/EUR/TRY inflation indexing, DSCR sizing, and Investment Incentive Certificates.
+            </p>
+          </div>
+          <div class="service-tags">
+            <span class="tag">YEKDEM vs. Merchant</span>
+            <span class="tag">DSCR &amp; IRR Sensitivity</span>
+            <span class="tag">Yatırım Teşvik</span>
+          </div>
+        </article>
+
+        <!-- 3. Dashboards -->
+        <article class="service-card">
+          <div>
+            <div class="service-icon" style="color: var(--accent-sky); background: rgba(56,189,248,0.12); border-color: rgba(56,189,248,0.25);">03</div>
+            <h3>Production, Revenue &amp; Market Dashboards</h3>
+            <p>
+              Custom real-time BI portals unifying plant SCADA/EMS telemetry with live EPİAŞ market feeds. Monitor actual vs. P50 yield, battery State-of-Health (SoH), imbalance penalties (DGP), and net daily EBITDA.
+            </p>
+          </div>
+          <div class="service-tags">
+            <span class="tag">SCADA + EPİAŞ API</span>
+            <span class="tag">SoH &amp; Cycle Tracking</span>
+            <span class="tag">Imbalance Analytics</span>
+          </div>
+        </article>
+
+        <!-- 4. BESS Dispatch -->
+        <article class="service-card">
+          <div>
+            <div class="service-icon">04</div>
+            <h3>BESS Sizing &amp; Dispatch Optimization</h3>
+            <p>
+              8,760-hour simulation of charging/discharging algorithms to maximize peak-hour PTF arbitrage, recover inverter clipping losses, and stack Ancillary Services (Primary &amp; Secondary Frequency Control) revenues.
+            </p>
+          </div>
+          <div class="service-tags">
+            <span class="tag">8,760h Dispatch</span>
+            <span class="tag">Peak Arbitrage</span>
+            <span class="tag">PFC / SFC Stacking</span>
+          </div>
+        </article>
+
+        <!-- 5. Grid Compliance -->
+        <article class="service-card">
+          <div>
+            <div class="service-icon" style="color: var(--accent-emerald); background: rgba(16,185,129,0.12); border-color: rgba(16,185,129,0.25);">05</div>
+            <h3>EPDK &amp; TEİAŞ Grid Compliance</h3>
+            <p>
+              End-to-end regulatory advisory covering pre-license storage obligations, TEİAŞ connection opinions, short-circuit/load-flow studies, reactive power capability, and Grid Code compliance commissioning.
+            </p>
+          </div>
+          <div class="service-tags">
+            <span class="tag">Pre-License Roadmap</span>
+            <span class="tag">Load-Flow Studies</span>
+            <span class="tag">Grid Code Testing</span>
+          </div>
+        </article>
+
+        <!-- 6. Owner's Engineering -->
+        <article class="service-card">
+          <div>
+            <div class="service-icon" style="color: var(--accent-sky); background: rgba(56,189,248,0.12); border-color: rgba(56,189,248,0.25);">06</div>
+            <h3>Owner’s Engineering &amp; Tier-1 Procurement</h3>
+            <p>
+              Technical RFP specifications and vendor scoring for bifacial PV modules, string/central inverters, liquid-cooled LFP battery containers, EMS/BMS architectures, and NFPA 855 fire-suppression safety standards.
+            </p>
+          </div>
+          <div class="service-tags">
+            <span class="tag">Tier-1 BESS RFP</span>
+            <span class="tag">Warranty &amp; RTE Guarantees</span>
+            <span class="tag">NFPA 855 Safety</span>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- Core & Value-Add Services Section -->
-  <section id="services" class="py-20 lg:py-24">
-    <div class="mx-auto max-w-7xl px-6">
-      <div class="max-w-2xl">
-        <p class="text-xs font-semibold uppercase tracking-widest text-amber-400">Advisory & Digital Solutions</p>
-        <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          End-to-End Lifecycle Support for Storage-Integrated Solar
-        </h2>
-        <p class="mt-4 text-slate-400">
-          Tailored for IPPs, project developers, commercial banks, and M&A investors operating in the Turkish electricity market.
+  <!-- Interactive Dashboard & Feasibility Simulator -->
+  <section id="analytics" class="platform-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Vattus Analytics Portal</span>
+        <h2>Asset Telemetry &amp; Hybrid Feasibility Simulator</h2>
+        <p>
+          Explore a live preview of our executive asset dashboard alongside an interactive PV + BESS revenue estimator.
         </p>
       </div>
 
-      <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <!-- Service 1: TDD -->
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-7 transition hover:border-amber-400/50">
-          <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-amber-400/10 text-amber-400 font-bold">
-            01
+      <div class="dashboard-shell">
+        <div class="dash-topbar">
+          <div>
+            <strong style="font-size: 1.05rem;">Vattus Asset Monitor • Live EPİAŞ &amp; SCADA Feed</strong>
+            <span style="display:block; font-size: 0.8rem; color: var(--text-secondary);">Switch facility to inspect hybrid dispatch metrics</span>
           </div>
-          <h3 class="text-lg font-semibold text-white">Technical Due Diligence (TDD)</h3>
-          <p class="mt-3 text-sm leading-relaxed text-slate-400">
-            Independent buy-side, sell-side, and lender TDD reports covering PVsyst yield assessments, BESS sizing & degradation curves, augmentation schedules, EPC/O&M contract reviews, and site/grid connection audits.
-          </p>
+          <div class="tab-group">
+            <button class="tab-btn active" id="tab-konya" onclick="selectPlant('konya')">Konya Hybrid (60 MWp / 60 MWh)</button>
+            <button class="tab-btn" id="tab-ankara" onclick="selectPlant('ankara')">Ankara Hybrid (40 MWp / 40 MWh)</button>
+          </div>
         </div>
 
-        <!-- Service 2: Financial Modelling -->
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-7 transition hover:border-amber-400/50">
-          <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-400 font-bold">
-            02
-          </div>
-          <h3 class="text-lg font-semibold text-white">Financial Feasibility & Modelling</h3>
-          <p class="mt-3 text-sm leading-relaxed text-slate-400">
-            Dynamic, audit-ready project finance models built for Turkish market dynamics—incorporating YEKDEM vs. merchant PTF capture rates, BESS arbitrage, USD/EUR/TRY inflation indexing, DSCR covenants, and tax incentives (Yatırım Teşvik).
-          </p>
-        </div>
-
-        <!-- Service 3: Dashboards -->
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-7 transition hover:border-amber-400/50">
-          <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-sky-400/10 text-sky-400 font-bold">
-            03
-          </div>
-          <h3 class="text-lg font-semibold text-white">Production, Revenue & Market Dashboards</h3>
-          <p class="mt-3 text-sm leading-relaxed text-slate-400">
-            Custom BI & telemetry dashboards integrating plant SCADA/inverter data with live EPİAŞ market feeds (PTF, SMF, YEKDEM). Track actual vs. P50 yield, battery State-of-Health (SoH), imbalance costs, and net EBITDA in real time.
-          </p>
-        </div>
-
-        <!-- Service 4 (Suggested): BESS Sizing & Dispatch Optimization -->
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-7 transition hover:border-amber-400/50">
-          <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-purple-400/10 text-purple-400 font-bold">
-            04
-          </div>
-          <h3 class="text-lg font-semibold text-white">BESS Sizing & Dispatch Optimization</h3>
-          <p class="mt-3 text-sm leading-relaxed text-slate-400">
-            8,760-hour hourly dispatch simulations to optimize MWh/MW ratios, clipping recovery, peak-hour energy shifting, and Ancillary Services (Primary/Secondary Frequency Control) bidding strategies.
-          </p>
-        </div>
-
-        <!-- Service 5 (Suggested): Grid Connection & Regulatory Advisory -->
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-7 transition hover:border-amber-400/50">
-          <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-rose-400/10 text-rose-400 font-bold">
-            05
-          </div>
-          <h3 class="text-lg font-semibold text-white">EPDK & TEİAŞ Grid Compliance</h3>
-          <p class="mt-3 text-sm leading-relaxed text-slate-400">
-            End-to-end regulatory roadmap support for storage-integrated generation licenses, TEİAŞ connection opinions, short-circuit/load-flow studies, and Grid Code (Şebeke Yönetmeliği) compliance testing.
-          </p>
-        </div>
-
-        <!-- Service 6 (Suggested): Owner's Engineering & Procurement -->
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-7 transition hover:border-amber-400/50">
-          <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-teal-400/10 text-teal-400 font-bold">
-            06
-          </div>
-          <h3 class="text-lg font-semibold text-white">Owner's Engineering & Tier-1 RFP Support</h3>
-          <p class="mt-3 text-sm leading-relaxed text-slate-400">
-            Technical specification drafting and bid evaluation for PV modules, inverters, LFP battery containers, EMS/BMS systems, and thermal management—ensuring enforceable performance guarantees and fire-safety compliance (NFPA 855).
