@@ -113,3 +113,11 @@
     padding: 28px 20px;
   }
 }
+.nav-links a.nav-cta-btn {
+  color: #070b14;
+  padding: 9px 18px;
+}
+
+.nav-links a.nav-cta-btn:hover {
+  color: #070b14;
+}
